@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Salon</title>
+  <style>
+    :root {
+      --bg: #3d3d3d; /* cinza da logo */
+      --bg-gradient: linear-gradient(135deg, #3d3d3d, #2a2a2a);
+      --text: #fff; 
+      --accent: #e63946; /* vermelho detalhe */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animação global */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 55px;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+      transition: transform 0.3s;
+    }
+
+    header img:hover {
+      transform: rotate(-3deg) scale(1.05);
+    }
+
+    nav a {
+      color: var(--text);
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+      padding: 5px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1522336572468-97b06e8ef143?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+
+    .hero h1, .hero p, .hero a {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      animation: fadeInUp 2s ease;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    section {
+      padding: 90px 50px;
+      text-align: center;
+      position: relative;
+    }
+
+    section h2 {
+      font-size: 2.4rem;
+      margin-bottom: 25px;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 35px;
+      margin-top: 40px;
+    }
+
+    .service {
+      background: rgba(255,255,255,0.05);
+      padding: 35px;
+      border-radius: 15px;
+      transition: transform 0.3s, background 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .service:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+      filter: brightness(1.2);
+    }
+
+    footer {
+      background: #222;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Keyframes */
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Studio Salon Logo">
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Beleza que inspira confiança</h1>
+    <p>Manicure | Cabeleireira | Nail Designer | Sobrancelhas</p>
+    <a href="https://wa.me/5599999999999" class="btn">Agendar Agora</a>
+  </section>
+
+  <section id="sobre" data-animate>
+    <h2>Sobre Nós</h2>
+    <p>No Studio Salon, oferecemos experiências únicas de beleza e cuidado. Nossa equipe é especializada em realçar a sua autoestima.</p>
+  </section>
+
+  <section id="servicos" data-animate>
+    <h2>Nossos Serviços</h2>
+    <div class="services">
+      <div class="service">
+        <h3>💅 Manicure</h3>
+        <p>Unhas impecáveis com acabamento perfeito e personalizado.</p>
+      </div>
+      <div class="service">
+        <h3>💇 Cabeleireira</h3>
+        <p>Cortes modernos e colorações que combinam com seu estilo.</p>
+      </div>
+      <div class="service">
+        <h3>✨ Nail Designer</h3>
+        <p>Decorações exclusivas para deixar suas unhas únicas.</p>
+      </div>
+      <div class="service">
+        <h3>🌸 Sobrancelhas</h3>
+        <p>Design que valoriza a sua beleza natural.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" data-animate>
+    <h2>Galeria</h2>
+    <div class="gallery">
+      <img src="logo.png" alt="Manicure">
+      <img src="logo.png" alt="Cabeleireira">
+      <img src="logo.png" alt="Nail designer">
+      <img src="logo.png" alt="Sobrancelhas">
+    </div>
+  </section>
+
+  <section id="contato" data-animate>
+    <h2>Contato</h2>
+    <p style="padding:20px;">Agende já seu horário pelo WhatsApp:</p>
+    <a href="https://wa.me/5599999999999" class="btn">💬 Falar no WhatsApp</a>
+    <p style="margin-top:20px;">Ou visite nosso Studio!</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Studio Salon - Todos os direitos reservados</p>
+    <p>
+      <a href="#">Instagram</a> | 
+      <a href="#">Facebook</a> | 
+      <a href="#">Localização</a>
+    </p>
+  </footer>
+
+  <script>
+    // Efeito de revelar ao rolar a página
+    const elements = document.querySelectorAll("[data-animate]");
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      elements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        if(elementTop < windowHeight - 50) {
+          el.classList.add("visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+  </script>
+</body>
+</html>
